@@ -329,8 +329,8 @@ void Game_Update(void)
 			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
 			CP_Font_DrawText("EACH LEVEL'S GAME MODE IS RANDOMISED", windowLength / 2, 300);
 			CP_Font_DrawText("REACH THE KILL COUNT OR SURVIVE THE CLOCK", windowLength / 2, 350);
-			CP_Font_DrawText("DO NOT LOSE ALL 3 LIVES", windowLength / 2, 450);
-			CP_Font_DrawText("YOU WILL NEED IT AGAINST THE BOSS", windowLength / 2, 550);
+			CP_Font_DrawText("YOU HAVE 3 LIVES PER LEVEL", windowLength / 2, 450);
+			CP_Font_DrawText("DEFEAT THE FIRST 3 LEVELS TO REACH THE BOSS", windowLength / 2, 550);
 			CP_Font_DrawText("PRESS ENTER TO START, GOOD LUCK", windowLength / 2, 600);
 		}
 
@@ -477,7 +477,7 @@ void Game_Update(void)
 					}
 				}
 				if (GameMode == 2 && IsSquareColliding2(boss.x, boss.y, boss.width, boss.height, melee.x, melee.y, melee.width, melee.height))
-					Boss_TakeDamage(&boss, 20);
+					Boss_TakeDamage(&boss, 2);
 			}
 			//----------------------------------------------------
 		}
