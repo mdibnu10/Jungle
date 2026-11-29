@@ -29,8 +29,8 @@ Bullet bullets[MAX_BULLETS];
 Bullet slashes[MAX_BULLETS];
 char text[100];
 CP_Font font_menu = NULL;
-int dummy_width, dummy_height, max_obs;
-float animTimer;
+int max_obs;
+float  dummy_width, dummy_height, animTimer;
 Obstacle obstacle[MAX_OBSTACLE];
 
 //---------------------------------------------------------
@@ -39,15 +39,15 @@ Obstacle obstacle[MAX_OBSTACLE];
 Timer timer;
 KillCount killcount;
 
-int lives = 3, GAMEOVER = 0, GAMEWIN, HPBARHEALTH, ClickedSlot = 1, Paused = 0;
+int lives = 3, GAMEOVER = 0, GAMEWIN, ClickedSlot = 1, Paused = 0;
 int GameMode = 0; //0 = Time-Based, 1 = Kill-Based, 2 = Boss Fight
-float hitTimer = 0.0f;
+float hitTimer = 0.0f, HPBARHEALTH;
 
 // ++ Darrell's Boost Spawn Variables +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 BoostType boostType;
-float x;
-float y;
+float boost_x;
+float boost_y;
 int boostCollected = 0;
 
 float enemyDmg; //How much damage the enemy is dealing
@@ -129,13 +129,13 @@ void Game_Init(void)
 
 	for (int i = 0; i < MAX_DUMMY; ++i)
 	{
-		dummy[i].x = random_range(100, 1500);
-		dummy[i].y = random_range(100, 600);
+		dummy[i].x = (float)random_range(100, 1500);
+		dummy[i].y = (float)random_range(100, 600);
 		dummy[i].width = 60;
 		dummy[i].height = 40;
 		dummy[i].counter = 10;
 		dummy[i].chase = 0;
-		dummy[i].shootTimer = random_range(0, 2);
+		dummy[i].shootTimer = (float)random_range(0, 2);
 		dummy[i].deathTimer = 2.0f;
 	}
 
@@ -190,20 +190,15 @@ void Game_Init(void)
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Settings_EllipseMode(CP_POSITION_CENTER);
 
-	
-	for (int i = 0; i < max_obs; i++) 
+
+	for (int i = 0; i < max_obs; i++)
 	{
-		for (int i = 0; i < max_obs; i++) {
-			obstacle[i].x = *(current_map->arr_x + i);
-			obstacle[i].y = *(current_map->arr_y + i);
-			obstacle[i].width = *(current_map->arr_w + i);
-			obstacle[i].height = *(current_map->arr_h + i);
-		}
+		obstacle[i].x = *(current_map->arr_x + i);
+		obstacle[i].y = *(current_map->arr_y + i);
+		obstacle[i].width = *(current_map->arr_w + i);
+		obstacle[i].height = *(current_map->arr_h + i);
 		// Initialise all obstacle state as 0 (deactivated)
-		for (int i = 0; i < max_obs; i++)
-		{
-			obstacle[i].state = 0;
-		}
+		obstacle[i].state = 0;
 	}
 
 
@@ -224,7 +219,7 @@ void Game_Init(void)
 	boostHeight = 70.0f;
 
 	//First boost spawns right away, the next one after boostSpawnTimer runs out
-	SpawnBoost(&boostType, &x, &y, &boostCollected, &boostSpawnTimer,
+	SpawnBoost(&boostType, &boost_x, &boost_y, &boostCollected, &boostSpawnTimer,
 		CP_System_GetWindowWidth(), CP_System_GetWindowHeight());
 
 	//Enemy Damage by % (after knight.width is set above)
@@ -296,8 +291,8 @@ void Game_Init(void)
 
 void Game_Update(void)
 {
-	float windowLength = CP_System_GetWindowWidth();
-	float windowHeight = CP_System_GetWindowHeight();
+	int windowLength = CP_System_GetWindowWidth();
+	int windowHeight = CP_System_GetWindowHeight();
 
 	if (tut_showing) {
 		tut_timer += CP_System_GetDt();
@@ -328,11 +323,11 @@ void Game_Update(void)
 			CP_Settings_Fill(CP_Color_Create(255, 255, 255, alpha));
 			CP_Settings_TextSize(50);
 			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-			CP_Font_DrawText("EACH LEVEL'S GAME MODE IS RANDOMISED", windowLength / 2, 300);
-			CP_Font_DrawText("REACH THE KILL COUNT OR SURVIVE THE CLOCK", windowLength / 2, 350);
-			CP_Font_DrawText("YOU HAVE 3 LIVES PER LEVEL", windowLength / 2, 450);
-			CP_Font_DrawText("DEFEAT THE FIRST 3 LEVELS TO REACH THE BOSS", windowLength / 2, 550);
-			CP_Font_DrawText("PRESS ENTER TO START, GOOD LUCK", windowLength / 2, 600);
+			CP_Font_DrawText("EACH LEVEL'S GAME MODE IS RANDOMISED", windowLength / 2.0f, 300);
+			CP_Font_DrawText("REACH THE KILL COUNT OR SURVIVE THE CLOCK", windowLength / 2.0f, 350);
+			CP_Font_DrawText("YOU HAVE 3 LIVES PER LEVEL", windowLength / 2.0f, 450);
+			CP_Font_DrawText("DEFEAT THE FIRST 3 LEVELS TO REACH THE BOSS", windowLength / 2.0f, 550);
+			CP_Font_DrawText("PRESS ENTER TO START, GOOD LUCK", windowLength / 2.0f, 600);
 		}
 
 		// 3. Advance stage or exit after 30s or pressing Enter
@@ -351,7 +346,7 @@ void Game_Update(void)
 
 	CP_Graphics_ClearBackground(grey);
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
-	CP_Image_Draw(bg, 0, 0, windowLength, windowHeight, 255);
+	CP_Image_Draw(bg, 0, 0, (float)windowLength, (float)windowHeight, 255);
 	float dt = CP_System_GetDt();
 	float half_width = knight.width / 2.0f;
 	float half_height = knight.height / 2.0f;
@@ -378,7 +373,7 @@ void Game_Update(void)
 	if (GAMEOVER != 1 && Paused == 0) {
 		boostSpawnTimer -= dt;
 		if (boostSpawnTimer <= 0.0f) {
-			SpawnBoost(&boostType, &x, &y, &boostCollected, &boostSpawnTimer, windowLength, windowHeight);
+			SpawnBoost(&boostType, &boost_x, &boost_y, &boostCollected, &boostSpawnTimer, windowLength, windowHeight);
 		}
 	}
 	//---------------------------------------------------------
@@ -500,7 +495,7 @@ void Game_Update(void)
 	}
 	//---------------------------------------------------------------------
 	// reverse the image if player is moving left
-	float draw_width = knight.is_right == 1 ? 160 : -160;
+	float draw_width = knight.is_right == 1 ? 160.0f : -160.0f;
 
 	// draw image based on the player state
 	switch (knight.state)
@@ -528,7 +523,7 @@ void Game_Update(void)
 		Anim_Draw(&knight.die, knight.x, knight.y - knight.height / 2.0f, draw_width, 120);
 		break;
 	}
-	draw_width = knight.is_right == 1 ? 110 : -110;
+	draw_width = knight.is_right == 1 ? 110.0f : -110.0f;
 	/*------------------------------------------------------------------------------*/
 	float mouseX = CP_Input_GetMouseX();
 	float mouseY = CP_Input_GetMouseY();
@@ -592,7 +587,7 @@ void Game_Update(void)
 				}
 			}
 			
-			if (boss.state != DIE) {
+			if (boss.state != BOSS_DIE) {
 				if (bullets[i].x <= boss.x + boss.width / 2.0f &&
 					bullets[i].x >= boss.x - boss.width / 2.0f &&
 					bullets[i].y <= boss.y + boss.height / 2.0f &&
@@ -674,7 +669,7 @@ void Game_Update(void)
 	if (current_map->char_moves[0] == exception[1])
 	{
 		CP_Settings_ImageMode(CP_POSITION_CORNER);
-		CP_Image_Draw(bg2, 0, 0, windowLength, windowHeight, 255);
+		CP_Image_Draw(bg2, 0, 0, (float)windowLength, (float)windowHeight, 255);
 	}
 	for (int i = 0; i < MAX_DUMMY; i++)
 	{
@@ -809,7 +804,7 @@ void Game_Update(void)
 	{
 		if (Paused == 0 && GAMEOVER != 1 && GAMEWIN != 1)
 		{
-			Boss_Update(&boss, dt, knight.x, knight.y);
+			Boss_Update(&boss, dt, knight.x);
 		}
 		if (boss.dead) GAMEWIN = 1;
 
@@ -985,7 +980,7 @@ void Game_Update(void)
 
 			CP_Settings_Fill(CP_Color_Create(0, 0, 0, 180));
 			CP_Settings_RectMode(CP_POSITION_CENTER);
-			CP_Graphics_DrawRect(windowLength / 2, windowHeight / 2, windowLength, windowHeight);
+			CP_Graphics_DrawRect(windowLength / 2.0f, windowHeight / 2.0f, (float)windowLength, (float)windowHeight);
 
 			CP_Settings_Fill(white);
 			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
@@ -1050,8 +1045,8 @@ void Game_Update(void)
 			if (dummy[i].dead == 1 && (GameMode == 0 || GameMode == 1)) {
 				dummy[i].dead = 0;
 				do {
-					dummy[i].x = random_range(100, 1500);
-					dummy[i].y = random_range(100, 600);
+					dummy[i].x = (float)random_range(100, 1500);
+					dummy[i].y = (float)random_range(100, 600);
 					// Calculate the Euclidean distance using Pythagoras Theorem
 					VDP_dist = sqrtf(euclidean_distance(knight.x, knight.y, dummy[i].x, dummy[i].y));
 				} while (VDP_dist <= 250.0f);
@@ -1168,7 +1163,7 @@ void Game_Update(void)
 	// Drawing UI border
 	CP_Settings_Fill(CP_Color_Create(140, 90, 50, 100));
 	CP_Settings_RectMode(CP_POSITION_CENTER);
-	CP_Graphics_DrawRect(windowLength / 2, windowHeight - 65.0f, windowLength, 130.0f);
+	CP_Graphics_DrawRect(windowLength / 2.0f, windowHeight - 65.0f, (float)windowLength, 130.0f);
 
 	//Draw a smaller HP bar below the player to show how much health the player has.
 	CP_Settings_Fill(CP_Color_Create(0, 70, 0, 255));
@@ -1181,10 +1176,10 @@ void Game_Update(void)
 		// Draw the boost (only while it hasn't been collected)
 		CP_Settings_RectMode(CP_POSITION_CENTER);   // match how the collision treats x,y
 		CP_Settings_Fill(effects[boostType].color);
-		CP_Graphics_DrawRect(x, y, boostWidth, boostHeight);
+		CP_Graphics_DrawRect(boost_x, boost_y, boostWidth, boostHeight);
 
 		// Pickup check
-		if (IsSquareColliding2(x, y, boostWidth, boostHeight, knight.x, knight.y, knight.width, knight.height))
+		if (IsSquareColliding2(boost_x, boost_y, boostWidth, boostHeight, knight.x, knight.y, knight.width, knight.height))
 		{
 			switch (boostType) {
 			case SPEED_BOOST:
@@ -1268,7 +1263,7 @@ void Game_Update(void)
 	{
 		for (int i = lives; i != 0; i--)
 		{
-			CP_Graphics_DrawCircle(15 + (i * 80), windowHeight - 60, 70);
+			CP_Graphics_DrawCircle(15.0f + (i * 80.0f), windowHeight - 60.0f, 70.0f);
 		}
 	}
 	else
@@ -1309,7 +1304,7 @@ void Game_Update(void)
 	//Draw the Inventory (3 boxes)
 	for (int i = 1; i <= 3; i++) {
 		float x = windowLength / 2.0f + ((i - 2) * 120);
-		float y = windowHeight - 65;
+		float y = windowHeight - 65.0f;
 		if (i == ClickedSlot) {
 			CP_Settings_Fill(yellow); // yellow colour for the selected slot
 		}
@@ -1317,7 +1312,7 @@ void Game_Update(void)
 			CP_Settings_Fill(orange); // orange colour for the other slots
 		}
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2.0f + ((i - 2) * 120), windowHeight - 65, 100, 100);
+		CP_Graphics_DrawRect(windowLength / 2.0f + ((i - 2) * 120), windowHeight - 65.0f, 100, 100);
 
 
 		CP_Settings_Fill(black); // black text
@@ -1327,13 +1322,13 @@ void Game_Update(void)
 	}
 	
 	CP_Image_Draw(sword, windowLength / 2.0f + ((-1) * 120), windowHeight - 65.0f, 48.0f, 100.0f, 255); // drawing sword in 1st inventory slot
-	CP_Image_Draw(bow, windowLength / 2, windowHeight - 65.0f, 60.0f, 91.0f, 255); // drawing bow in 2nd inventory slot
+	CP_Image_Draw(bow, windowLength / 2.0f, windowHeight - 65.0f, 60.0f, 91.0f, 255); // drawing bow in 2nd inventory slot
 	//bow cd
 	//--------------
 	if (ArrowUsed >= 5)
 	{
 		CP_Settings_Fill(CP_Color_Create(80, 80, 80, 150));
-		CP_Graphics_DrawRect(windowLength / 2.0f + ((2 - 2) * 120), windowHeight - 65, 100, 100);
+		CP_Graphics_DrawRect(windowLength / 2.0f + ((2 - 2) * 120), windowHeight - 65.0f, 100, 100);
 	}
 	//--------------
 	CP_Image_Draw(potion, windowLength / 2.0f + ((1) * 120), windowHeight - 65.0f, 48.0f, 78.0f, 255); // drawing health potion in 3rd inventory slot
@@ -1342,13 +1337,13 @@ void Game_Update(void)
 	if (usedState == 1)
 	{
 		CP_Settings_Fill(CP_Color_Create(80, 80, 80, 150));
-		CP_Graphics_DrawRect(windowLength / 2.0f + ((3 - 2) * 120), windowHeight - 65, 100, 100);
+		CP_Graphics_DrawRect(windowLength / 2.0f + ((3 - 2) * 120), windowHeight - 65.0f, 100, 100);
 	}
 	//--------------
 	if (current_map->char_moves[0] != exception[1])
 	{
 		CP_Settings_ImageMode(CP_POSITION_CORNER);
-		CP_Image_Draw(bg2, 0, 0, windowLength, windowHeight, 255);
+		CP_Image_Draw(bg2, 0, 0, (float)windowLength, (float)windowHeight, 255);
 	}
 	// level indicators
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
@@ -1417,11 +1412,11 @@ void Game_Update(void)
 		if (timer.timeLeft <= 0.0f) {
 			CP_Settings_Fill(green);
 			CP_Settings_RectMode(CP_POSITION_CENTER);
-			CP_Graphics_DrawRect(windowLength - 200, killcount.y, 250, killcount.height);
+			CP_Graphics_DrawRect(windowLength - 200.0f, killcount.y, 250, killcount.height);
 			CP_Settings_Fill(black);
 			CP_Settings_TextSize(50.0f);
 			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-			CP_Font_DrawText("CONTINUE", windowLength - 200, killcount.y);
+			CP_Font_DrawText("CONTINUE", windowLength - 200.0f, killcount.y);
 			level_complete = 1;
 		}
 	}
@@ -1441,11 +1436,11 @@ void Game_Update(void)
 		if (killcount.amount == killcount.total) {
 			CP_Settings_Fill(green);
 			CP_Settings_RectMode(CP_POSITION_CENTER);
-			CP_Graphics_DrawRect(windowLength - 200, killcount.y, 250, killcount.height);
+			CP_Graphics_DrawRect(windowLength - 200.0f, killcount.y, 250, killcount.height);
 			CP_Settings_Fill(black);
 			CP_Settings_TextSize(50.0f);
 			CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-			CP_Font_DrawText("CONTINUE", windowLength - 200, killcount.y);
+			CP_Font_DrawText("CONTINUE", windowLength - 200.0f, killcount.y);
 			level_complete = 1;
 		}
 	}
@@ -1455,7 +1450,7 @@ void Game_Update(void)
 		// drawing grey overlay
 		CP_Settings_Fill(CP_Color_Create(130, 130, 130, 100));
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2, windowHeight / 2, windowLength, windowHeight);
+		CP_Graphics_DrawRect(windowLength / 2.0f, windowHeight / 2.0f, (float)windowLength, (float)windowHeight);
 
 		CP_Settings_Fill(black);
 		CP_Settings_TextSize(100.0f);
@@ -1463,7 +1458,7 @@ void Game_Update(void)
 		CP_Font_DrawText("PAUSED", windowLength / 2.0f, windowHeight / 2.0f);
 
 		//If menu button is clicked, go back to main menu.
-		if (IsAreaClicked(windowLength / 2 + 300, windowHeight / 2 + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
+		if (IsAreaClicked(windowLength / 2.0f + 300, windowHeight / 2.0f + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
 		{
 			CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 			current_level = 0;
@@ -1471,7 +1466,7 @@ void Game_Update(void)
 		}
 
 		//If resume button is clicked, close pause mode and resume.
-		if (IsAreaClicked(windowLength / 2 - 300, windowHeight / 2 + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
+		if (IsAreaClicked(windowLength / 2.0f - 300, windowHeight / 2.0f + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
 		{
 			Paused = 0;
 		}
@@ -1479,20 +1474,20 @@ void Game_Update(void)
 		//Menu Button
 		CP_Settings_Fill(white);
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2 + 300, windowHeight / 2 + 200, 230, 100);
+		CP_Graphics_DrawRect(windowLength / 2.0f + 300, windowHeight / 2.0f + 200, 230, 100);
 		CP_Settings_Fill(black);
 		CP_Settings_TextSize(50.0f);
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-		CP_Font_DrawText("MENU", windowLength / 2 + 300, windowHeight / 2 + 200);
+		CP_Font_DrawText("MENU", windowLength / 2.0f + 300, windowHeight / 2.0f + 200);
 
 		//Resume Button
 		CP_Settings_Fill(white);
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2 - 300, windowHeight / 2 + 200, 230, 100);
+		CP_Graphics_DrawRect(windowLength / 2.0f - 300, windowHeight / 2.0f + 200, 230, 100);
 		CP_Settings_Fill(black);
 		CP_Settings_TextSize(50.0f);
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-		CP_Font_DrawText("RESUME", windowLength / 2 - 300, windowHeight / 2 + 200);
+		CP_Font_DrawText("RESUME", windowLength / 2.0f - 300, windowHeight / 2.0f + 200);
 	}
 	//---------------------------------------------------------
 	// Generating Projectie
@@ -1553,14 +1548,14 @@ void Game_Update(void)
 	{
 		if (current_level != 2)
 		{
-			if (IsAreaClicked(windowLength - 200, killcount.y, 250, killcount.height, CP_Input_GetMouseX(), CP_Input_GetMouseY())) {
+			if (IsAreaClicked(windowLength - 200.0f, killcount.y, 250, killcount.height, CP_Input_GetMouseX(), CP_Input_GetMouseY())) {
 				current_level++;
 				CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
 				level_complete = 0;
 			}
 		}
 		else {
-			if (IsAreaClicked(windowLength - 200, killcount.y, 250, killcount.height, CP_Input_GetMouseX(), CP_Input_GetMouseY())) {
+			if (IsAreaClicked(windowLength - 200.0f, killcount.y, 250, killcount.height, CP_Input_GetMouseX(), CP_Input_GetMouseY())) {
 				current_level++;
 				GameMode = 2;
 				CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
@@ -1585,7 +1580,7 @@ void Game_Update(void)
 		// drawing red overlay
 		CP_Settings_Fill(CP_Color_Create(255, 0, 0, 100));
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2, windowHeight / 2, windowLength, windowHeight);
+		CP_Graphics_DrawRect(windowLength / 2.0f, windowHeight / 2.0f, (float)windowLength, (float)windowHeight);
 
 		// game over text
 		CP_Settings_Fill(black);
@@ -1602,14 +1597,14 @@ void Game_Update(void)
 		// replay button
 		CP_Settings_Fill(white);
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2 - 300, windowHeight / 2 + 200, 230, 100);
+		CP_Graphics_DrawRect(windowLength / 2 - 300.0f, windowHeight / 2.0f + 200, 230, 100);
 		CP_Settings_Fill(black);
 		CP_Settings_TextSize(50.0f);
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-		CP_Font_DrawText("REPLAY", windowLength / 2 - 300, windowHeight / 2 + 200);
+		CP_Font_DrawText("REPLAY", windowLength / 2.0f - 300, windowHeight / 2.0f + 200);
 
 		// same logic as main menu play button previosuly
-		if (IsAreaClicked(windowLength / 2 - 300, windowHeight / 2 + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
+		if (IsAreaClicked(windowLength / 2.0f - 300, windowHeight / 2.0f + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
 		{
 			CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
 			CP_Sound_StopAll();
@@ -1618,14 +1613,14 @@ void Game_Update(void)
 		// menu button
 		CP_Settings_Fill(white);
 		CP_Settings_RectMode(CP_POSITION_CENTER);
-		CP_Graphics_DrawRect(windowLength / 2 + 300, windowHeight / 2 + 200, 230, 100);
+		CP_Graphics_DrawRect(windowLength / 2.0f + 300, windowHeight / 2.0f + 200, 230, 100);
 		CP_Settings_Fill(black);
 		CP_Settings_TextSize(50.0f);
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
-		CP_Font_DrawText("MENU", windowLength / 2 + 300, windowHeight / 2 + 200);
+		CP_Font_DrawText("MENU", windowLength / 2.0f + 300, windowHeight / 2.0f + 200);
 
 		// same logic as menu button previosuly
-		if (IsAreaClicked(windowLength / 2 + 300, windowHeight / 2 + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
+		if (IsAreaClicked(windowLength / 2.0f + 300, windowHeight / 2.0f + 200, 200, 100, CP_Input_GetMouseX(), CP_Input_GetMouseY()))
 		{
 			CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 			CP_Sound_StopAll();
@@ -1641,9 +1636,9 @@ void Game_Update(void)
 		// boss health bar
 		CP_Settings_RectMode(CP_POSITION_CORNER);
 		CP_Settings_Fill(darkred);
-		CP_Graphics_DrawRect(windowLength / 2 - 500, killcount.y - killcount.height / 2, 1000, killcount.height);
+		CP_Graphics_DrawRect(windowLength / 2.0f - 500, killcount.y - killcount.height / 2.0f, 1000, killcount.height);
 		CP_Settings_Fill(red);
-		CP_Graphics_DrawRect(windowLength / 2 - 500, killcount.y - killcount.height / 2, 1000 * (boss.hp / boss.maxHp), killcount.height);
+		CP_Graphics_DrawRect(windowLength / 2.0f - 500, killcount.y - killcount.height / 2.0f, 1000 * (boss.hp / boss.maxHp), killcount.height);
 		CP_Settings_RectMode(CP_POSITION_CENTER);
 	}
 }

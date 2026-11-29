@@ -39,8 +39,8 @@ typedef struct MapData
 	int size;
 	float char_width;
 	float char_height;
-	float frame_width;
-	float frame_height;
+	int frame_width;
+	int frame_height;
 } MapData;
 
 typedef struct {
