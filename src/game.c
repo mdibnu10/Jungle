@@ -183,7 +183,7 @@ void Game_Init(void)
 			dummy[i].dead = 1;
 		}
 	}
-	font_menu = CP_Font_Load("./Assets/Dalek.ttf");
+	font_menu = CP_Font_Load("./Assets/Piedra-Regular.ttf");
 	CP_Font_Set(font_menu); //set the font used
 	CP_Settings_TextSize(72); //set the font size
 	CP_Settings_RectMode(CP_POSITION_CENTER);
@@ -463,7 +463,7 @@ void Game_Update(void)
 			knight.state = ATTACK;
 			Anim_Reset(&knight.attack);
 			
-			CP_Sound_Play(slash);
+			CP_Sound_PlayAdvanced(slash, 0.5f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 			//----------------------------------------------------
 			// Melee Hitbox into enemy but not for birds
 			if (current_map->char_moves[0] != exception[1])
@@ -559,7 +559,7 @@ void Game_Update(void)
 					bullets[i].size = 15.0f; // Size
 					bullets[i].state = 1; // Active State
 					ArrowUsed += 1;
-					CP_Sound_Play(bowarrow);
+					CP_Sound_PlayAdvanced(bowarrow, 0.8f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 					break;
 				}
 			}
@@ -965,7 +965,7 @@ void Game_Update(void)
 				{
 					HPBARHEALTH -= 10.0f;
 					if (HPBARHEALTH < 0) HPBARHEALTH = 0;
-					CP_Sound_Play(player_damage);
+					CP_Sound_PlayAdvanced(player_damage, 0.4f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 					knight.iFrame = 1;
 					knight.iFrameTimer = 1.0f;
 				}
@@ -1035,7 +1035,7 @@ void Game_Update(void)
 		if (GameMode == 2) {
 			continue;
 		}
-		if (killcount.amount >= 10)
+		if (killcount.amount >= 10 && GameMode == 1)
 		{
 			killcount.amount = 10;
 			dummy[i].counter = 0;
@@ -1081,9 +1081,9 @@ void Game_Update(void)
 			// Handle collision
 			HPBARHEALTH -= 5.0f;
 			hitTimer = 0.15f;
-			CP_Sound_Play(player_damage);
+			CP_Sound_PlayAdvanced(player_damage, 0.4f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 			if (HPBARHEALTH < 5.0f && lives == 1) {
-				CP_Sound_Play(player_death);
+				CP_Sound_PlayAdvanced(player_damage, 0.4f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 			}
 			if (HPBARHEALTH < 0) {
 				HPBARHEALTH = 0;
@@ -1155,7 +1155,7 @@ void Game_Update(void)
 				{
 					HPBARHEALTH -= current_map->char_moves[0] == exception[0] ? 5 : 0.5f;
 					if (HPBARHEALTH < 0) HPBARHEALTH = 0;
-					CP_Sound_Play(player_damage);
+					CP_Sound_PlayAdvanced(player_damage, 0.4f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 				}
 				continue;
 			}
@@ -1373,7 +1373,7 @@ void Game_Update(void)
 	// when health potion is selected and used
 	if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) && Paused == 0 && ClickedSlot == 3 && usedState != 1) {
 		if (HPBARHEALTH < knight.width) { // if player is not full health -> no effect when player is at full hp
-			CP_Sound_Play(hp);
+			CP_Sound_PlayAdvanced(hp, 0.5f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 			HPBARHEALTH += 35; // regains 10 hp
 			usedState = 1;
 			PotionCD = 20.0f;

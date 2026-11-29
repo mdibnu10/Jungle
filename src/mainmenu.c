@@ -92,7 +92,7 @@ void randomize(void)
 
 void Main_Menu_Init(void)
 {
-	globalfont = CP_Font_Load("./Assets/Dalek.ttf");
+	globalfont = CP_Font_Load("./Assets/Piedra-Regular.ttf");
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
 	CP_Graphics_ClearBackground(CP_Color_Create(80, 80, 80, 255));
 	bg = CP_Image_Load("./Assets/newbg.png");
@@ -185,7 +185,7 @@ void Main_Menu_Update(void)
 	CP_Font_DrawText("EXIT", area_center_x, exit_height); // exit text
 
 	CP_Settings_TextSize(30);
-	CP_Font_DrawText("Digipen Institute of Technology Singapore", 300, 15);
+	CP_Font_DrawText("Digipen Institute of Technology Singapore", 200, 880);
 
 	if (IsAreaClicked(area_center_x, play_height, area_width, area_height, click_x, click_y) && isquit != 1) { // if play is clicked
 		current_level = 0;
