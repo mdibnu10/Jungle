@@ -175,7 +175,7 @@ void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* time
 
 void Anim_Free(Animation* anim)
 {
-	CP_Image_Free(&anim->img);
+	CP_Image_Free(anim->img);
 }
 
 void Boss_Init(Boss* b)
@@ -470,5 +470,15 @@ void Boss_TakeDamage(Boss* b, float dmg)
 
 void Boss_Free(Boss* b)
 {
+	Anim_Free(&b->idle);
+	Anim_Free(&b->run);
 	Anim_Free(&b->attack);
+	Anim_Free(&b->attack2);
+	Anim_Free(&b->attack3);
+	Anim_Free(&b->attack4);
+	Anim_Free(&b->attack5);
+	Anim_Free(&b->beam);
+	Anim_Free(&b->die);
+	CP_Image_Free(b->beamdir);
+	CP_Image_Free(b->hpBar_img);
 }

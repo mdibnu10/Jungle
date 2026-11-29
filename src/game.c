@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <math.h>
 
+
 MapData* current_map;
 const char* exception[2] = {"Assets/Characters/Mobs/Spider_Idle.png", "Assets/Characters/Mobs/Pigeon_Fly.png"};
 Player knight;
@@ -1651,16 +1652,22 @@ void Game_Exit(void)
 {
 	CP_Sound_StopAll();
 
-	CP_Sound_Free(&bowarrow);
-	CP_Sound_Free(&slash);
-	CP_Sound_Free(&player_damage);
-	CP_Sound_Free(&hp);
-	CP_Sound_Free(&igm);
-	CP_Sound_Free(&player_death);
+	CP_Sound_Free(bowarrow);
+	CP_Sound_Free(slash);
+	CP_Sound_Free(player_damage);
+	CP_Sound_Free(hp);
+	CP_Sound_Free(igm);
+	CP_Sound_Free(player_death);
 	CP_Font_Free(font_menu);
 	CP_Image_Free(bg);
 	CP_Image_Free(bg2);
-	CP_Image_Free(&arrow);
+	CP_Image_Free(arrow);
+	CP_Image_Free(web);
+	CP_Image_Free(slashimg);
+	CP_Image_Free(bow);
+	CP_Image_Free(sword);
+	CP_Image_Free(potion);
+	CP_Image_Free(tutorial);
 	Anim_Free(&knight.idle);
 	Anim_Free(&knight.run);
 	Anim_Free(&knight.attack);
