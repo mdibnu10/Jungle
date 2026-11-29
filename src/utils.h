@@ -74,7 +74,7 @@ typedef struct Boss {
 } Boss;
 
 void Boss_Init(Boss* b);
-void Boss_Update(Boss* b, float dt, float knightX, float knightY);
+void Boss_Update(Boss* b, float dt, float knightX);
 void Boss_Draw(Boss* b);
 void Boss_TakeDamage(Boss* b, float dmg);
 void Boss_Free(Boss* b);
@@ -109,7 +109,7 @@ typedef struct {
 	int chase;
 	int is_right;
 	int dead;
-	int deathTimer;
+	float deathTimer;
 	float shootTimer;
 	PlayerState state;
 	Animation idle, run, attack, die;
@@ -119,6 +119,7 @@ void Anim_Init(Animation* a, const char* path, int fw, int fh, float frame_time,
 void Anim_Reset(Animation* a);
 int  Anim_Update(Animation* a, float dt);
 void Anim_Draw(const Animation* a, float x, float y, float w, float h);
+void Anim_Free(Animation* anim);
 int BeamHitsKnight(const Boss* b, float kx, float ky, float kw, float kh);
 void change_dir(Boss* b, float angle);
 //=======
@@ -133,7 +134,7 @@ float findQ(float value, float min, float max);
 int IsSquareColliding(float sq1x, float sq1y, float sq1w, float sq1h, float sq2x, float sq2y, float sq2w, float sq2h, float* overlapX, float* overlapY);
 int IsSquareColliding2(float sq1x, float sq1y, float sq1w, float sq1h, float sq2x, float sq2y, float sq2w, float sq2h);
 
-int euclidean_distance(int x1, int y1, int x2, int y2);
+float euclidean_distance(float x1, float y1, float x2, float y2);
 unsigned int random_range(unsigned int min, unsigned int max);
 
-void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* timer, float windowW, float windowH);
+void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* timer, int windowW, int windowH);

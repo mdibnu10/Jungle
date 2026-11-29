@@ -243,5 +243,9 @@ void Main_Menu_Update(void)
 
 void Main_Menu_Exit(void)
 {
-	CP_Font_Free(&globalfont);
+	CP_Font_Free(globalfont);
+	CP_Image_Free(bg);
+	CP_Image_Free(digipen);
+	CP_Image_Free(team);
+	CP_Image_Free(credit);
 }

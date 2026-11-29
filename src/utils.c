@@ -151,7 +151,7 @@ int IsSquareColliding2(float sq1x, float sq1y, float sq1w, float sq1h, float sq2
 	return 1;
 }
 
-int euclidean_distance(int x1, int y1, int x2, int y2) {
+float euclidean_distance(float x1, float y1, float x2, float y2) {
 	float VDP_X = x1 - x2;
 	float VDP_Y = y1 - y2;
 	// Calculate the Euclidean distance using Pythagoras Theorem
@@ -164,18 +164,18 @@ unsigned int random_range(unsigned int min, unsigned int max)
 }
 
 
-void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* timer, float windowW, float windowH)
+void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* timer, int windowW, int windowH)
 {
 	*type = random_range(0, BOOST_COUNT - 1);
-	*x = random_range(100, (unsigned int)(windowW - 100));
-	*y = random_range(130, (unsigned int)(windowH - 180));
+	*x = (float)random_range(100, (unsigned int)(windowW - 100));
+	*y = (float)random_range(130, (unsigned int)(windowH - 180));
 	*collected = 0;
 	*timer = 25.0f;
 }
 
 void Anim_Free(Animation* anim)
 {
-	CP_Image_Free(&anim->img);
+	CP_Image_Free(anim->img);
 }
 
 void Boss_Init(Boss* b)
@@ -213,7 +213,7 @@ void Boss_Init(Boss* b)
 	Anim_Init(&b->die, "Assets/Characters/Boss/Boss_Dead.png", 180, 180, 0.15f, 0);
 }
 
-void Boss_Update(Boss* b, float dt, float knightX, float knightY)
+void Boss_Update(Boss* b, float dt, float knightX)
 {
 	b->is_right = knightX > b->x;
 
@@ -338,8 +338,8 @@ void Boss_Draw(Boss* b)
 			{
 				
 				CP_Image_DrawSubImage(b->beamdir, b->x, b->y, 360, 360,
-					b->facingdir * 180, 0,
-					(b->facingdir + 1) * 180, 180, 255);
+					b->facingdir * 180.0f, 0,
+					(b->facingdir + 1) * 180.0f, 180, 255);
 			}
 		}
 		
@@ -470,5 +470,15 @@ void Boss_TakeDamage(Boss* b, float dmg)
 
 void Boss_Free(Boss* b)
 {
+	Anim_Free(&b->idle);
+	Anim_Free(&b->run);
 	Anim_Free(&b->attack);
+	Anim_Free(&b->attack2);
+	Anim_Free(&b->attack3);
+	Anim_Free(&b->attack4);
+	Anim_Free(&b->attack5);
+	Anim_Free(&b->beam);
+	Anim_Free(&b->die);
+	CP_Image_Free(b->beamdir);
+	CP_Image_Free(b->hpBar_img);
 }
