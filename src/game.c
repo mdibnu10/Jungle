@@ -1259,10 +1259,10 @@ void Game_Update(void)
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_LEFT, CP_TEXT_ALIGN_V_TOP);
 		CP_Settings_Fill(black);
 
-		CP_Settings_TextSize(30.0f);
+		CP_Settings_TextSize(45.0f);
 		CP_Font_DrawText(effects[hovered].name, boxX + 15.0f, boxY + 10.0f);
 
-		CP_Settings_TextSize(15.0f);
+		CP_Settings_TextSize(35.0f);
 		CP_Font_DrawText(effects[hovered].description, boxX + 15.0f, boxY + 50.0f);
 
 		snprintf(buf, sizeof(buf), "Stacks: x%d", effects[hovered].stacks);
@@ -1545,6 +1545,21 @@ void Game_Update(void)
 		random_map[3] = 0;
 		CP_Sound_StopAll();
 		CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
+	}
+	if (CP_Input_KeyTriggered(KEY_0)) // boss dead
+	{
+		if (GameMode == 0) {
+			timer.timeLeft = 0.0f;
+		}
+		else if (GameMode == 1) {
+			killcount.amount = 10;
+		}
+		else if (GameMode == 2)
+		{
+			boss.hp = 0.0f;
+			boss.state = BOSS_DIE;
+			GAMEWIN = 1;
+		}
 	}
 
 	// continue button to proceed to next level
