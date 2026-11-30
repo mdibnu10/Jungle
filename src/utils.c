@@ -14,6 +14,8 @@
 #include "utils.h"
 #include "game.h"
 
+CP_Sound button;
+
 int IsAreaClicked(float area_center_x, float area_center_y, float area_width, float area_height, float click_x, float click_y)
 {
 	float aw = area_width;
@@ -25,7 +27,10 @@ int IsAreaClicked(float area_center_x, float area_center_y, float area_width, fl
 	float x = click_x;
 	float y = click_y;
 
+	button = CP_Sound_Load("./Assets/Audios/button.wav");
+
 	if (x >= ax - (aw / 2) && x <= ax + (aw / 2) && y >= ay - (ah / 2) && y <= ay + (ah / 2) && CP_Input_MouseClicked()) { // if mouse clicks on button
+		CP_Sound_PlayAdvanced(button, 0.5f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
 		return 1;
 	}
 	else {

@@ -184,7 +184,7 @@ void Game_Init(void)
 			dummy[i].dead = 1;
 		}
 	}
-	font_menu = CP_Font_Load("./Assets/Dalek.ttf");
+	font_menu = CP_Font_Load("./Assets/Piedra-Regular.ttf");
 	CP_Font_Set(font_menu); //set the font used
 	CP_Settings_TextSize(72); //set the font size
 	CP_Settings_RectMode(CP_POSITION_CENTER);
@@ -808,7 +808,7 @@ void Game_Update(void)
 		}
 		if (boss.dead) GAMEWIN = 1;
 
-		CP_Graphics_DrawRect(boss.x, boss.y, boss.width, boss.height);
+		//CP_Graphics_DrawRect(boss.x, boss.y, boss.width, boss.height);
 		Boss_Draw(&boss);
 		VDP_X = knight.x - boss.x;
 		VDP_Y = knight.y - boss.y;
@@ -1531,17 +1531,6 @@ void Game_Update(void)
 		CP_Sound_StopAll();
 		CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
 	}
-
-	//if (CP_Input_KeyTriggered(KEY_UP) && current_level < 2) {
-	//	current_level++;
-	//	random_map[current_level] = random_range(0, 2);
-	//	CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
-	//}
-	//if (CP_Input_KeyTriggered(KEY_DOWN) && current_level != 0) {
-	//	current_level--;
-	//	random_map[current_level] = random_range(0, 2);
-	//	CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
-	//}
 
 	// continue button to proceed to next level
 	if (level_complete == 1)
