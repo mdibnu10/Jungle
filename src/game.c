@@ -1098,7 +1098,7 @@ void Game_Update(void)
 		if (GameMode == 2) {
 			continue;
 		}
-		if (killcount.amount >= 10)
+		if (killcount.amount >= 10 && GameMode == 1)
 		{
 			killcount.amount = 10;
 			dummy[i].counter = 0;
@@ -1603,7 +1603,7 @@ void Game_Update(void)
 		}
 	}
 
-	// CHI SHI
+	// CHEAT SHEET
 	if (CP_Input_KeyTriggered(KEY_LEFT)) // level 1
 	{
 		random_map[current_level] = random_range(0, 2); 

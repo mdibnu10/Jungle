@@ -38,7 +38,7 @@ int IsAreaClicked(float area_center_x, float area_center_y, float area_width, fl
 	}
 }
 
-//<<<<<<< HEAD
+
 void Anim_Init(Animation* a, const char* path, int fw, int fh, float frame_time, int loop)
 {
 	a->img = CP_Image_Load(path);
@@ -94,7 +94,7 @@ float findQ(float value, float min, float max) {
 	if (value < min) return min;
 	if (value > max) return max;
 	return value;
-//>>>>>>> main
+
 }
 //---------------------------------------------------------
 //Darrell's code
