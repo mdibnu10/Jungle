@@ -149,7 +149,9 @@ void Game_Init(void)
 	dist = 0.0f;
 	Norm_X = 0.0f;
 	Norm_Y = 0.0f;
-
+	/*------------------------------------------------------------------------------------------------*/
+	// Ibnu's codes
+	// these variables are assigned based on the MapData randomized in mainmenu.
 	current_map = &maps[current_level][random_map[current_level]];
 	animTimer = current_map->char_moves[0] == exception[0] ? 0.10f : 0.30f;
 	max_obs = current_map->size;
@@ -175,7 +177,8 @@ void Game_Init(void)
 			Anim_Init(&dummy[i].die, current_map->char_moves[3], current_map->frame_width, current_map->frame_height, animTimer, 0);
 		}
 	}
-
+	// End of Ibnu'codes
+	/*------------------------------------------------------------------------------------------------------------------------------------*/
 	if (GameMode == 2)
 	{
 		for (int i = 0; i < MAX_DUMMY; i++)
@@ -190,7 +193,8 @@ void Game_Init(void)
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Settings_EllipseMode(CP_POSITION_CENTER);
 
-
+	/*----------------------------------------------------------------------------------------------------*/
+	// Ibnu's and Syarul's codes
 	for (int i = 0; i < max_obs; i++)
 	{
 		obstacle[i].x = *(current_map->arr_x + i);
@@ -208,7 +212,7 @@ void Game_Init(void)
 		webshots[i].state = 0;
 		slashes[i].state = 0;
 	}
-
+	// End of Ibnu's and Syarul's codes
 	//---------------------------------------------------------
 	//Darrel
 	//---------------------------------------------------------
@@ -484,15 +488,15 @@ void Game_Update(void)
 				if (GameMode == 2 && IsSquareColliding2(boss.x, boss.y, boss.width, boss.height, melee.x, melee.y, melee.width, melee.height))
 					Boss_TakeDamage(&boss, 2);
 			}
-			// End of Syahrul's and Ibnu's code
-			/*------------------------------------------------------------------------------*/
+			
 		}
 		else
 		{
 			knight.state = moving ? RUN : IDLE;
 		}
 	}
-	//---------------------------------------------------------------------
+	// End of Syahrul's and Ibnu's code
+	/*------------------------------------------------------------------------------*/
 	// Melee swing cd
 	// Syahrul's Code
 	if (melee.state == 1) {
@@ -505,6 +509,7 @@ void Game_Update(void)
 		}
 	}
 	//---------------------------------------------------------------------
+	// Ibnu's codes
 	// reverse the image if player is moving left
 	float draw_width = knight.is_right == 1 ? 160.0f : -160.0f;
 
@@ -535,6 +540,7 @@ void Game_Update(void)
 		break;
 	}
 	draw_width = knight.is_right == 1 ? 110.0f : -110.0f;
+	// End of Ibnu's codes
 	/*------------------------------------------------------------------------------*/
 	// Syahrul's code
 	float mouseX = CP_Input_GetMouseX();
@@ -682,13 +688,13 @@ void Game_Update(void)
 	}
 	// End of Syahrul's code
 	//---------------------------------------------------------------------
+	// Syahrul's and Ibnu's code
 	if (current_map->char_moves[0] == exception[1])
 	{
 		CP_Settings_ImageMode(CP_POSITION_CORNER);
 		CP_Image_Draw(bg2, 0, 0, (float)windowLength, (float)windowHeight, 255);
 	}
-	//---------------------------------------------------------------------
-	// Syahrul's and Inbu's code
+	
 	for (int i = 0; i < MAX_DUMMY; i++)
 	{
 		if (dummy[i].counter != 0)
@@ -767,7 +773,8 @@ void Game_Update(void)
 			//dummy.is_right = knight.x > dummy.x ? 1 : 0;
 			//// turns right if enemy is on the right
 			//draw_width = dummy.is_right == 1 ? 80 : -80;
-
+			/*-----------------------------------------------------------------------------------------------------*/
+			// Ibnu's code
 			switch (dummy[i].state)
 			{
 			case IDLE:
@@ -796,6 +803,8 @@ void Game_Update(void)
 					draw_width, dummy_height);
 				break;
 			}
+			// End of Ibnu's code
+			/*--------------------------------------------------------------------------------------------------------------------------*/
 			CP_Settings_Fill(black);
 			//snprintf(text, sizeof(text), "%d", dummy[i].counter); //TEXT DRAW, CHANGING THIS!!
 			//TAG: EnemyHPUI
@@ -819,6 +828,7 @@ void Game_Update(void)
 		}
 	}
 	// ============================================= BOSS CODES ============================================================== //
+	// Ibnu's codes
 	if (GameMode == 2)
 	{
 		if (Paused == 0 && GAMEOVER != 1 && GAMEWIN != 1)
@@ -1030,6 +1040,7 @@ void Game_Update(void)
 			}
 		}
 	}
+	// End of Ibnu's codes
 	// ======================================================================================================== //
 	// Actuvate use state for current map
 	
@@ -1143,7 +1154,8 @@ void Game_Update(void)
 		}
 	}
 	// Syahrul's code end.
-	//---------------------------------------------------------------------
+	/*---------------------------------------------------------------------------------------------------------------------------*/
+	// Ibnu's and Syarul's code
 	if (current_map->char_moves[0] == exception[0] || current_map->char_moves[0] == exception[1])
 	{
 		for (int s = 0; s < MAX_BULLETS; s++)
@@ -1201,6 +1213,8 @@ void Game_Update(void)
 			else CP_Image_DrawSubImage(web, webshots[s].x, webshots[s].y, 64, 64, 32, 225, 64, 256, 255);
 		}
 	}
+	// End of Ibnu's and Syarul's codes
+	/*------------------------------------------------------------------------------------------------------------------------------*/
 	// Drawing UI border
 	CP_Settings_Fill(CP_Color_Create(140, 90, 50, 100));
 	CP_Settings_RectMode(CP_POSITION_CENTER);
