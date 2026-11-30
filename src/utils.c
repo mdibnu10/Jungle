@@ -97,7 +97,7 @@ float findQ(float value, float min, float max) {
 //>>>>>>> main
 }
 //---------------------------------------------------------
-//Darrel
+//Darrell's code
 //---------------------------------------------------------
 //int IsSquareCircleColliding(float square_center_x, float square_center_y, float square_width, float square_height, float circle_center_x, float circle_center_y, float circle_radius)
 //{
@@ -177,6 +177,10 @@ void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* time
 	*collected = 0;
 	*timer = 25.0f;
 }
+
+//---------------------------------------------------------
+//End of Darrell's code
+//---------------------------------------------------------
 
 void Anim_Free(Animation* anim)
 {
