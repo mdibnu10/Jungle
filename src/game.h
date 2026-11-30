@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	game.h
-// author:	
-// email:	
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:	
+// brief:	Provides the declarations for game.c
 //		
 //
 // Copyright © 2026 DigiPen, All rights reserved.

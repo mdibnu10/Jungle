@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	mainmenu.c
-// author:
-// email:
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:
+// brief: Provides the definitions for mainmenu.h
 //		
 //
 // Copyright © 2026 DigiPen, All rights reserved.
@@ -95,6 +95,8 @@ void randomize(void)
 /*-----------------------------------------------------------------------------------------------------------------------------*/
 void Main_Menu_Init(void)
 {
+	//---------------------------------------------------------
+	// Qusyairie's Code
 	globalfont = CP_Font_Load("./Assets/Piedra-Regular.ttf");
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
 	CP_Graphics_ClearBackground(CP_Color_Create(80, 80, 80, 255));
@@ -113,10 +115,14 @@ void Main_Menu_Init(void)
 
 	isquit = 0;
 	iscredit = 0;
+	//---------------------------------------------------------
+	// End of Qusyairie's Code
 }
 
 void Main_Menu_Update(void)
 {
+	//---------------------------------------------------------
+	// Qusyairie's Code
 	if (GAMEWIN == 1 && !iscredit)
 	{
 		isShow = 0;
@@ -242,6 +248,8 @@ void Main_Menu_Update(void)
 			}
 		}		
 	}
+	//---------------------------------------------------------
+	// End of Qusyairie's Code
 }
 
 void Main_Menu_Exit(void)

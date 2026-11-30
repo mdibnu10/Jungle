@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	game.c
-// author:	
-// email:	
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:	
+// brief:	Provides the definitions for game.h
 //		
 //
 // Copyright © 2026 DigiPen, All rights reserved.
@@ -272,6 +272,8 @@ void Game_Init(void)
 	lives = 3; // Reset lives
 	if (GameMode == 2) Boss_Init(&boss);
 
+	/*------------------------------------------------------------------------------------------------*/
+	// Qusyairie's codes
 	// sound effects
 	bowarrow = CP_Sound_Load("./Assets/Audios/bow and arrow.wav"); // projectile sound effect
 	slash = CP_Sound_Load("./Assets/Audios/slashing.wav"); // sword attack sound
@@ -291,6 +293,8 @@ void Game_Init(void)
 	tutorial = CP_Image_Load("./Assets/tutorial1.png");
 
 	CP_Sound_PlayAdvanced(igm, 0.3f, 1.0f, TRUE, CP_SOUND_GROUP_MUSIC);
+	// End of Qusyairie's codes
+	//---------------------------------------------------------
 }
 
 void Game_Update(void)
@@ -298,6 +302,8 @@ void Game_Update(void)
 	int windowLength = CP_System_GetWindowWidth();
 	int windowHeight = CP_System_GetWindowHeight();
 
+	/*------------------------------------------------------------------------------------------------*/
+	// Qusyairie's codes
 	if (tut_showing) {
 		tut_timer += CP_System_GetDt();
 		CP_Graphics_ClearBackground(black);
@@ -347,6 +353,8 @@ void Game_Update(void)
 		}
 		return;
 	}
+	// End of Qusyairie's codes
+	//---------------------------------------------------------
 
 	CP_Graphics_ClearBackground(grey);
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
@@ -1215,6 +1223,9 @@ void Game_Update(void)
 	}
 	// End of Ibnu's and Syarul's codes
 	/*------------------------------------------------------------------------------------------------------------------------------*/
+
+		/*------------------------------------------------------------------------------------------------*/
+	// Qusyairie's & Darrell's codes
 	// Drawing UI border
 	CP_Settings_Fill(CP_Color_Create(140, 90, 50, 100));
 	CP_Settings_RectMode(CP_POSITION_CENTER);
@@ -1378,6 +1389,7 @@ void Game_Update(void)
 	
 	CP_Image_Draw(sword, windowLength / 2.0f + ((-1) * 120), windowHeight - 65.0f, 48.0f, 100.0f, 255); // drawing sword in 1st inventory slot
 	CP_Image_Draw(bow, windowLength / 2.0f, windowHeight - 65.0f, 60.0f, 91.0f, 255); // drawing bow in 2nd inventory slot
+	// End of Qusyairie's and Darrell's codes
 	//---------------------------------------------------------------------
 	// Bow CD
 	// Syahrul's Code
@@ -1500,6 +1512,8 @@ void Game_Update(void)
 		}
 	}
 
+	//---------------------------------------------------------------------
+	// Qusyairie's Code
 	if (Paused == 1 && GAMEOVER == 0 && GAMEWIN == 0)
 	{
 		// drawing grey overlay
@@ -1544,6 +1558,7 @@ void Game_Update(void)
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
 		CP_Font_DrawText("RESUME", windowLength / 2.0f - 300, windowHeight / 2.0f + 200);
 	}
+	// End of Qusyairie's Code
 	//---------------------------------------------------------
 	// Generating Projectie
 	for (int i = 0; i < MAX_BULLETS; i++) {
@@ -1632,7 +1647,8 @@ void Game_Update(void)
 	//	CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 	//}
 
-
+	//---------------------------------------------------------
+	// Qusyairie's Code
 	if (GAMEOVER == 1) { // when player dies
 		Paused = 1; // pauses the game so the player has no inputs and no new game updates
 
@@ -1686,6 +1702,8 @@ void Game_Update(void)
 			CP_Sound_StopAll();
 		}
 	}
+	// End of Qusyairie's Code
+	//---------------------------------------------------------
 
 	if (GameMode == 2) { // boss level
 		// level indicator

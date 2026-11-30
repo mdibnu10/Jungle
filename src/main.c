@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	main.c
-// author:	
-// email:	
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:	
+// brief:	Acts as the main driver for the entire project
 //			
 //
 // Copyright © 2026 DigiPen, All rights reserved.
