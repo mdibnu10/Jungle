@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	mainmenu.c
-// author:
-// email:
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:
+// brief: Provides the definitions for mainmenu.h
 //		
 //
 // Copyright © 2026 DigiPen, All rights reserved.
@@ -24,6 +24,8 @@ int isShow = 1;
 
 int isquit, iscredit;
 
+/*------------------------------------------------------------------------------------------------------------------------*/
+// Ibnu's codes
 // first map level 1
 float mapA1_x[] = { 976.03125f, 736.1818f, 1343.875f, 1311.8182f, 271.875f, 432.2727f, 173.5f, 335.1818f, 655.9545f, 512.2727f, 1007.96875f, 813.0f, 1183.1818f, 190.2273f };
 float mapA1_y[] = { 135.375f, 224.3636f, 224.3125f, 687.2727f, 775.9375f, 135.5f, 448.3182f, 608.1364f, 392.0f, 567.6818f, 599.3125f, 720.0909f, 432.1818f, 256.0909f };
@@ -89,9 +91,12 @@ void randomize(void)
 	for (int i = 0; i < 3; i++)
 		random_map[i] = rand() % MAPS_PER_LEVEL;
 }
-
+// End of Ibnu's codes
+/*-----------------------------------------------------------------------------------------------------------------------------*/
 void Main_Menu_Init(void)
 {
+	//---------------------------------------------------------
+	// Qusyairie's Code
 	globalfont = CP_Font_Load("./Assets/Piedra-Regular.ttf");
 	CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
 	CP_Graphics_ClearBackground(CP_Color_Create(80, 80, 80, 255));
@@ -110,10 +115,14 @@ void Main_Menu_Init(void)
 
 	isquit = 0;
 	iscredit = 0;
+	//---------------------------------------------------------
+	// End of Qusyairie's Code
 }
 
 void Main_Menu_Update(void)
 {
+	//---------------------------------------------------------
+	// Qusyairie's Code
 	if (GAMEWIN == 1 && !iscredit)
 	{
 		isShow = 0;
@@ -239,6 +248,8 @@ void Main_Menu_Update(void)
 			}
 		}		
 	}
+	//---------------------------------------------------------
+	// End of Qusyairie's Code
 }
 
 void Main_Menu_Exit(void)

@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	game.c
-// author:	
-// email:	
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:	
+// brief:	Provides the definitions for game.h
 //		
 //
 // Copyright © 2026 DigiPen, All rights reserved.
@@ -34,7 +34,7 @@ float  dummy_width, dummy_height, animTimer;
 Obstacle obstacle[MAX_OBSTACLE];
 
 //---------------------------------------------------------
-//Darrell
+//Darrell's code
 //---------------------------------------------------------
 Timer timer;
 KillCount killcount;
@@ -61,6 +61,9 @@ float boostHeight;
 
 Effect effects[BOOST_COUNT];
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//---------------------------------------------------------
+// End of Darrell's code
+//---------------------------------------------------------
 
 //---------------------------------------------------------
 float ObsminX, ObsmaxX, ObsminY, ObsmaxY;
@@ -149,7 +152,9 @@ void Game_Init(void)
 	dist = 0.0f;
 	Norm_X = 0.0f;
 	Norm_Y = 0.0f;
-
+	/*------------------------------------------------------------------------------------------------*/
+	// Ibnu's codes
+	// these variables are assigned based on the MapData randomized in mainmenu.
 	current_map = &maps[current_level][random_map[current_level]];
 	animTimer = current_map->char_moves[0] == exception[0] ? 0.10f : 0.30f;
 	max_obs = current_map->size;
@@ -175,7 +180,8 @@ void Game_Init(void)
 			Anim_Init(&dummy[i].die, current_map->char_moves[3], current_map->frame_width, current_map->frame_height, animTimer, 0);
 		}
 	}
-
+	// End of Ibnu'codes
+	/*------------------------------------------------------------------------------------------------------------------------------------*/
 	if (GameMode == 2)
 	{
 		for (int i = 0; i < MAX_DUMMY; i++)
@@ -190,7 +196,8 @@ void Game_Init(void)
 	CP_Settings_RectMode(CP_POSITION_CENTER);
 	CP_Settings_EllipseMode(CP_POSITION_CENTER);
 
-
+	/*----------------------------------------------------------------------------------------------------*/
+	// Ibnu's and Syarul's codes
 	for (int i = 0; i < max_obs; i++)
 	{
 		obstacle[i].x = *(current_map->arr_x + i);
@@ -208,9 +215,9 @@ void Game_Init(void)
 		webshots[i].state = 0;
 		slashes[i].state = 0;
 	}
-
+	// End of Ibnu's and Syarul's codes
 	//---------------------------------------------------------
-	//Darrel
+	//Darrell's code
 	//---------------------------------------------------------
 	// ++ Darrell's Boost Variables +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -267,7 +274,12 @@ void Game_Init(void)
 	GAMEOVER = 0; // Reset game over state
 	lives = 3; // Reset lives
 	if (GameMode == 2) Boss_Init(&boss);
+	//---------------------------------------------------------
+	//End of Darrell's code
+	//---------------------------------------------------------
 
+	/*------------------------------------------------------------------------------------------------*/
+	// Qusyairie's codes
 	// sound effects
 	bowarrow = CP_Sound_Load("./Assets/Audios/bow and arrow.wav"); // projectile sound effect
 	slash = CP_Sound_Load("./Assets/Audios/slashing.wav"); // sword attack sound
@@ -287,6 +299,8 @@ void Game_Init(void)
 	tutorial = CP_Image_Load("./Assets/tutorial1.png");
 
 	CP_Sound_PlayAdvanced(igm, 0.3f, 1.0f, TRUE, CP_SOUND_GROUP_MUSIC);
+	// End of Qusyairie's codes
+	//---------------------------------------------------------
 }
 
 void Game_Update(void)
@@ -294,6 +308,8 @@ void Game_Update(void)
 	int windowLength = CP_System_GetWindowWidth();
 	int windowHeight = CP_System_GetWindowHeight();
 
+	/*------------------------------------------------------------------------------------------------*/
+	// Qusyairie's codes
 	if (tut_showing) {
 		tut_timer += CP_System_GetDt();
 		CP_Graphics_ClearBackground(black);
@@ -343,6 +359,8 @@ void Game_Update(void)
 		}
 		return;
 	}
+	// End of Qusyairie's codes
+	//---------------------------------------------------------
 
 	CP_Graphics_ClearBackground(grey);
 	CP_Settings_ImageMode(CP_POSITION_CORNER);
@@ -352,7 +370,7 @@ void Game_Update(void)
 	float half_height = knight.height / 2.0f;
 	int moving = 0;
 	//---------------------------------------------------------
-	//DarrelL
+	//Darrell's code
 	//---------------------------------------------------------
 
 
@@ -377,7 +395,12 @@ void Game_Update(void)
 		}
 	}
 	//---------------------------------------------------------
+	//---------------------------------------------------------
+	//End of Darrell's code
+	//---------------------------------------------------------
+	
 	// Player's Control
+	// Syahrul's code
 	if (GAMEOVER != 1 && Paused == 0 && knight.state != DIE) {
 		float move_x = 0, move_y = 0;
 		if (CP_Input_KeyDown(KEY_A))
@@ -405,8 +428,11 @@ void Game_Update(void)
 			knight.y += unit_y * knight.speed * dt;
 		}
 	}
+	// End of Syahrul's code
+	//---------------------------------------------------------------------
 	//---------------------------------------------------------------------
 	// Melee facing direction & hitbox
+	// Syahrul's code
 	if (ClickedSlot == 1) {
 		if (knight.is_right) {
 			melee.x = knight.x + 25.0f;
@@ -417,6 +443,7 @@ void Game_Update(void)
 			melee.y = knight.y;
 		}
 	}
+	// End of Syahrul's code
 	//---------------------------------------------------------------------
 	//For testing purposes (hitboxes)
 	//if (ClickedSlot == 1)
@@ -433,13 +460,15 @@ void Game_Update(void)
 	//		CP_Graphics_DrawRect(dummy[i].x, dummy[i].y, dummy[i].width, dummy[i].height);
 	//	}
 	//}
-	//---------------------------------------------------------------------
+	/*------------------------------------------------------------------------------*/
 	// decide the state (can't change state mid-attack)
 	if (knight.state != ATTACK && ClickedSlot == 1 && knight.state != DIE)
 	{
 		if (CP_Input_MouseTriggered(MOUSE_BUTTON_LEFT) && Paused != 1)
 		{
-			//---------------------------------------------------------------------
+			/*------------------------------------------------------------------------------*/
+			// Melee swing direction
+			// Syahrul's code
 			float mouseX = CP_Input_GetMouseX();
 			if (mouseX < knight.x)
 			{
@@ -455,13 +484,15 @@ void Game_Update(void)
 				melee.timer = 0.4f;
 				melee.x = knight.x + 25.0f;
 			}
-			//---------------------------------------------------------------------
+			// End of Syahrul's Code
+			/*------------------------------------------------------------------------------*/
 			knight.state = ATTACK;
 			Anim_Reset(&knight.attack);
 			
 			CP_Sound_PlayAdvanced(slash, 0.4f, 1.0f, FALSE, CP_SOUND_GROUP_MUSIC);
-			//----------------------------------------------------
+			/*------------------------------------------------------------------------------*/
 			// Melee Hitbox into enemy but not for birds
+			// Syahrul's Code with Ibnu's modifications
 			if (current_map->char_moves[0] != exception[1])
 			{
 				for (int i = 0; i < MAX_DUMMY; ++i)
@@ -475,15 +506,17 @@ void Game_Update(void)
 				if (GameMode == 2 && IsSquareColliding2(boss.x, boss.y, boss.width, boss.height, melee.x, melee.y, melee.width, melee.height))
 					Boss_TakeDamage(&boss, 2);
 			}
-			//----------------------------------------------------
+			
 		}
 		else
 		{
 			knight.state = moving ? RUN : IDLE;
 		}
 	}
-	//---------------------------------------------------------------------
+	// End of Syahrul's and Ibnu's code
+	/*------------------------------------------------------------------------------*/
 	// Melee swing cd
+	// Syahrul's Code
 	if (melee.state == 1) {
 		if (melee.timer != 0) {
 			melee.timer -= dt;
@@ -494,6 +527,7 @@ void Game_Update(void)
 		}
 	}
 	//---------------------------------------------------------------------
+	// Ibnu's codes
 	// reverse the image if player is moving left
 	float draw_width = knight.is_right == 1 ? 160.0f : -160.0f;
 
@@ -524,7 +558,9 @@ void Game_Update(void)
 		break;
 	}
 	draw_width = knight.is_right == 1 ? 110.0f : -110.0f;
+	// End of Ibnu's codes
 	/*------------------------------------------------------------------------------*/
+	// Syahrul's code
 	float mouseX = CP_Input_GetMouseX();
 	float mouseY = CP_Input_GetMouseY();
 
@@ -619,9 +655,10 @@ void Game_Update(void)
 			ArrowUsed = 0;
 		}
 	}
-	//
+	// End of Syahrul's code
 	/*------------------------------------------------------------------------------*/
 	// get coordinates of top, bottom, left, right
+	// Syahrul's code
 
 	if (knight.x - half_width < 0) {
 		knight.x = half_width;
@@ -647,8 +684,10 @@ void Game_Update(void)
 			}
 		}
 	}
+	// End of Syahrul's code
 	/*------------------------------------------------------------------------------*/
-	//For dummy
+	// For dummy
+	// Syahrul's Code with Ibnu's modifications
 	if (current_map->char_moves[0] != exception[1])
 	{
 		for (int i = 0; i < max_obs; i++) {
@@ -665,12 +704,15 @@ void Game_Update(void)
 			}
 		}
 	}
-	/*------------------------------------------------------------------------------*/
+	// End of Syahrul's code
+	//---------------------------------------------------------------------
+	// Syahrul's and Ibnu's code
 	if (current_map->char_moves[0] == exception[1])
 	{
 		CP_Settings_ImageMode(CP_POSITION_CORNER);
 		CP_Image_Draw(bg2, 0, 0, (float)windowLength, (float)windowHeight, 255);
 	}
+	
 	for (int i = 0; i < MAX_DUMMY; i++)
 	{
 		if (dummy[i].counter != 0)
@@ -731,7 +773,8 @@ void Game_Update(void)
 			dummy[i].x += (NVDP_X * 180.0f) * dt;
 			dummy[i].y += (NVDP_Y * 180.0f) * dt;
 		}
-		//--------------------------------------------------
+		// Syahrul's and Ibnu's code end
+		//---------------------------------------------------------------------
 		if (dummy[i].counter != 0 || (dummy[i].state == DIE && dummy[i].dead == 0))
 		{
 			if (dummy[i].state != ATTACK && dummy[i].state != DIE)
@@ -748,7 +791,8 @@ void Game_Update(void)
 			//dummy.is_right = knight.x > dummy.x ? 1 : 0;
 			//// turns right if enemy is on the right
 			//draw_width = dummy.is_right == 1 ? 80 : -80;
-
+			/*-----------------------------------------------------------------------------------------------------*/
+			// Ibnu's code
 			switch (dummy[i].state)
 			{
 			case IDLE:
@@ -777,6 +821,8 @@ void Game_Update(void)
 					draw_width, dummy_height);
 				break;
 			}
+			// End of Ibnu's code
+			/*--------------------------------------------------------------------------------------------------------------------------*/
 			CP_Settings_Fill(black);
 			//snprintf(text, sizeof(text), "%d", dummy[i].counter); //TEXT DRAW, CHANGING THIS!!
 			//TAG: EnemyHPUI
@@ -800,6 +846,7 @@ void Game_Update(void)
 		}
 	}
 	// ============================================= BOSS CODES ============================================================== //
+	// Ibnu's codes
 	if (GameMode == 2)
 	{
 		if (Paused == 0 && GAMEOVER != 1 && GAMEWIN != 1)
@@ -1011,6 +1058,7 @@ void Game_Update(void)
 			}
 		}
 	}
+	// End of Ibnu's codes
 	// ======================================================================================================== //
 	// Actuvate use state for current map
 	
@@ -1024,7 +1072,7 @@ void Game_Update(void)
 		obstacle[i].state = 0;
 	}
 	//---------------------------------------------------------
-	//Darrell
+	//Darrell's code
 	//---------------------------------------------------------
 	for (int i = 0; i < MAX_DUMMY; i++)
 	{
@@ -1038,15 +1086,19 @@ void Game_Update(void)
 			}
 		}
 	}
-
-
-	//Testing dummy respawn - Not Darrell's code
+	//---------------------------------------------------------------------
+	//---------------------------------------------------------
+	//End of Darrell's code
+	//---------------------------------------------------------
+	// 
+	// Dummy Respawn
+	// Syahrul's code
 	for (int i = 0; i < MAX_DUMMY; i++)
 	{
 		if (GameMode == 2) {
 			continue;
 		}
-		if (killcount.amount >= 10)
+		if (killcount.amount >= 10 && GameMode == 1)
 		{
 			killcount.amount = 10;
 			dummy[i].counter = 0;
@@ -1071,6 +1123,13 @@ void Game_Update(void)
 			}
 		}
 	}
+	// Syahrul's Code end
+	//---------------------------------------------------------------------
+	
+	//---------------------------------------------------------
+	//Darrell's code
+	//---------------------------------------------------------
+	 
 	//If Pause is clicked, pause the game first and stop everything.
 	if (IsAreaClicked(50, 50, 50, 50, CP_Input_GetMouseX(), CP_Input_GetMouseY()) || CP_Input_KeyTriggered(KEY_ESCAPE))
 	{
@@ -1109,6 +1168,13 @@ void Game_Update(void)
 			}
 		}
 	}
+	//---------------------------------------------------------------------
+	//---------------------------------------------------------
+	//End of Darrell's code
+	//---------------------------------------------------------
+	
+	// Ifram for knight collision with enemy
+	// Syahrul's code
 	if (knight.iFrame == 1) {
 		if (knight.iFrameTimer != 0) {
 			knight.iFrameTimer -= dt;
@@ -1118,6 +1184,9 @@ void Game_Update(void)
 			knight.iFrameTimer = 0.0f;
 		}
 	}
+	// Syahrul's code end.
+	/*---------------------------------------------------------------------------------------------------------------------------*/
+	// Ibnu's and Syarul's code
 	if (current_map->char_moves[0] == exception[0] || current_map->char_moves[0] == exception[1])
 	{
 		for (int s = 0; s < MAX_BULLETS; s++)
@@ -1175,6 +1244,11 @@ void Game_Update(void)
 			else CP_Image_DrawSubImage(web, webshots[s].x, webshots[s].y, 64, 64, 32, 225, 64, 256, 255);
 		}
 	}
+	// End of Ibnu's and Syarul's codes
+	/*------------------------------------------------------------------------------------------------------------------------------*/
+
+	/*------------------------------------------------------------------------------------------------*/
+	// Qusyairie's & Darrell's codes
 	// Drawing UI border
 	CP_Settings_Fill(CP_Color_Create(140, 90, 50, 100));
 	CP_Settings_RectMode(CP_POSITION_CENTER);
@@ -1338,23 +1412,24 @@ void Game_Update(void)
 	
 	CP_Image_Draw(sword, windowLength / 2.0f + ((-1) * 120), windowHeight - 65.0f, 48.0f, 100.0f, 255); // drawing sword in 1st inventory slot
 	CP_Image_Draw(bow, windowLength / 2.0f, windowHeight - 65.0f, 60.0f, 91.0f, 255); // drawing bow in 2nd inventory slot
-	//bow cd
-	//--------------
+	// End of Qusyairie's and Darrell's codes
+	//---------------------------------------------------------------------
+	// Bow CD
+	// Syahrul's Code
 	if (ArrowUsed >= 5)
 	{
 		CP_Settings_Fill(CP_Color_Create(80, 80, 80, 150));
 		CP_Graphics_DrawRect(windowLength / 2.0f + ((2 - 2) * 120), windowHeight - 65.0f, 100, 100);
 	}
-	//--------------
 	CP_Image_Draw(potion, windowLength / 2.0f + ((1) * 120), windowHeight - 65.0f, 48.0f, 78.0f, 255); // drawing health potion in 3rd inventory slot
-	//potion cd
-	//--------------
+	// Potion CD
 	if (usedState == 1)
 	{
 		CP_Settings_Fill(CP_Color_Create(80, 80, 80, 150));
 		CP_Graphics_DrawRect(windowLength / 2.0f + ((3 - 2) * 120), windowHeight - 65.0f, 100, 100);
 	}
-	//--------------
+	// Syahrul's Code end.
+	//---------------------------------------------------------------------
 	if (current_map->char_moves[0] != exception[1])
 	{
 		CP_Settings_ImageMode(CP_POSITION_CORNER);
@@ -1403,6 +1478,10 @@ void Game_Update(void)
 			PotionCD = 0;
 		}
 	}
+
+	//---------------------------------------------------------
+	//Darrell's code
+	//---------------------------------------------------------
 
 	if (GameMode == 0) {
 		//Timer Progression Code
@@ -1460,6 +1539,12 @@ void Game_Update(void)
 		}
 	}
 
+	//---------------------------------------------------------
+	//End of Darrell's code
+	//---------------------------------------------------------
+
+	//---------------------------------------------------------------------
+	// Qusyairie's Code
 	if (Paused == 1 && GAMEOVER == 0 && GAMEWIN == 0)
 	{
 		// drawing grey overlay
@@ -1504,6 +1589,7 @@ void Game_Update(void)
 		CP_Settings_TextAlignment(CP_TEXT_ALIGN_H_CENTER, CP_TEXT_ALIGN_V_MIDDLE);
 		CP_Font_DrawText("RESUME", windowLength / 2.0f - 300, windowHeight / 2.0f + 200);
 	}
+	// End of Qusyairie's Code
 	//---------------------------------------------------------
 	// Generating Projectie
 	for (int i = 0; i < MAX_BULLETS; i++) {
@@ -1517,7 +1603,7 @@ void Game_Update(void)
 		}
 	}
 
-	// CHI SHI
+	// CHEAT SHEET
 	if (CP_Input_KeyTriggered(KEY_LEFT)) // level 1
 	{
 		random_map[current_level] = random_range(0, 2); 
@@ -1592,7 +1678,8 @@ void Game_Update(void)
 	//	CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
 	//}
 
-
+	//---------------------------------------------------------
+	// Qusyairie's Code
 	if (GAMEOVER == 1) { // when player dies
 		Paused = 1; // pauses the game so the player has no inputs and no new game updates
 
@@ -1646,6 +1733,8 @@ void Game_Update(void)
 			CP_Sound_StopAll();
 		}
 	}
+	// End of Qusyairie's Code
+	//---------------------------------------------------------
 
 	if (GameMode == 2) { // boss level
 		// level indicator

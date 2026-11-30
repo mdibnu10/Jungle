@@ -1,9 +1,9 @@
 //---------------------------------------------------------
 // file:	utils.c
-// author:
-// email:	
+// author:	Qusyairie Najmi, Lee Shi Jie Darrell, Muhammad Ibnu Khalis Bin Muhammad Farid, Syahrul Rizam Bin Roslan
+// email:	qusyairienajmi.b@digipen.edu, shijiedarrell.lee@digipen.edu, m.binmuhammadfarid@digipen.edu, syahrulrizam.b@digipen.edu
 //
-// brief:	
+// brief:	Provides the definitions for utils.h
 //		
 //
 // Copyright © 2026 DigiPen, All rights reserved.
@@ -38,7 +38,7 @@ int IsAreaClicked(float area_center_x, float area_center_y, float area_width, fl
 	}
 }
 
-//<<<<<<< HEAD
+
 void Anim_Init(Animation* a, const char* path, int fw, int fh, float frame_time, int loop)
 {
 	a->img = CP_Image_Load(path);
@@ -94,10 +94,10 @@ float findQ(float value, float min, float max) {
 	if (value < min) return min;
 	if (value > max) return max;
 	return value;
-//>>>>>>> main
+
 }
 //---------------------------------------------------------
-//Darrel
+//Darrell's code
 //---------------------------------------------------------
 //int IsSquareCircleColliding(float square_center_x, float square_center_y, float square_width, float square_height, float circle_center_x, float circle_center_y, float circle_radius)
 //{
@@ -177,6 +177,10 @@ void SpawnBoost(BoostType* type, float* x, float* y, int* collected, float* time
 	*collected = 0;
 	*timer = 25.0f;
 }
+
+//---------------------------------------------------------
+//End of Darrell's code
+//---------------------------------------------------------
 
 void Anim_Free(Animation* anim)
 {
